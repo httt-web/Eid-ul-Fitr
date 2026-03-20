@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eid Mubarak Ayesha 🌙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #d4a853;
+      --gold-light: #f0cc80;
+      --gold-dark: #a07830;
+      --deep: #0a0618;
+      --deep2: #120a2e;
+      --rose: #c4637a;
+      --teal: #2a7a7a;
+      --cream: #f5ead0;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--deep);
+      overflow-x: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      cursor: default;
+    }
+
+    /* ── STARS ── */
+    .stars-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: var(--op,0.6); transform: scale(1); }
+      50% { opacity: 0.1; transform: scale(0.5); }
+    }
+
+    /* ── FLOATING PARTICLES ── */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .particle {
+      position: absolute;
+      font-size: var(--fs, 16px);
+      animation: floatUp var(--dur, 8s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .scene {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 20px 80px;
+      gap: 0;
+    }
+
+    /* ── CRESCENT MOON ── */
+    .moon-wrap {
+      position: relative;
+      margin-bottom: 10px;
+      animation: moonFloat 4s ease-in-out infinite;
+    }
+    @keyframes moonFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .moon {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 40px 15px rgba(212,168,83,0.5), 0 0 80px 30px rgba(212,168,83,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .moon::after {
+      content: '';
+      position: absolute;
+      top: 8px; left: 14px;
+      width: 75px; height: 75px;
+      border-radius: 50%;
+      background: var(--deep);
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* ── LANTERNS ── */
+    .lanterns {
+      display: flex; gap: 60px;
+      margin-bottom: 20px;
+      animation: lanternSway 5s ease-in-out infinite;
+    }
+    @keyframes lanternSway {
+      0%,100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .lantern {
+      display: flex; flex-direction: column; align-items: center;
+      animation: lanternSway 5s ease-in-out infinite;
+    }
+    .lantern:nth-child(2) { animation-direction: reverse; animation-delay: 0.5s; }
+    .lantern-string {
+      width: 1px; height: 30px;
+      background: linear-gradient(to bottom, rgba(212,168,83,0.3), rgba(212,168,83,0.8));
+    }
+    .lantern-body {
+      width: 36px; height: 52px;
+      background: linear-gradient(135deg, #c4637a, #8a3550);
+      border-radius: 4px 4px 8px 8px;
+      position: relative;
+      box-shadow: 0 0 20px 6px rgba(196,99,122,0.5), inset 0 0 15px rgba(255,200,150,0.4);
+      overflow: hidden;
+    }
+    .lantern-body::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(0,0,0,0.15) 6px, rgba(0,0,0,0.15) 7px);
+    }
+    .lantern-body::after {
+      content: '';
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 12px; height: 12px; border-radius: 50%;
+      background: radial-gradient(circle, #fff8c0, #f0b040);
+      box-shadow: 0 0 10px 5px rgba(255,220,100,0.7);
+      animation: flicker 0.3s ease-in-out infinite;
+    }
+    @keyframes flicker {
+      0%,100% { opacity: 1; } 50% { opacity: 0.7; }
+    }
+    .lantern-cap {
+      width: 44px; height: 10px;
+      background: var(--gold);
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(212,168,83,0.5);
+    }
+    .lantern-tassel {
+      display: flex; gap: 4px; margin-top: 2px;
+    }
+    .tassel-strand {
+      width: 2px; height: 14px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      border-radius: 1px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      max-width: 620px; width: 100%;
+      background: linear-gradient(145deg, rgba(18,10,46,0.92), rgba(10,6,24,0.95));
+      border: 1px solid rgba(212,168,83,0.4);
+      border-radius: 4px;
+      padding: 50px 50px 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(212,168,83,0.12), 0 30px 60px rgba(0,0,0,0.5);
+      animation: cardReveal 1.5s ease forwards;
+      opacity: 0; transform: translateY(30px);
+    }
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* decorative corners */
+    .card::before, .card::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      font-size: 22px;
+      opacity: 0.6;
+    }
+    .card::before { top: 14px; left: 18px; }
+    .card::after  { bottom: 14px; right: 18px; }
+
+    .corner-tr, .corner-bl {
+      position: absolute;
+      color: var(--gold);
+      font-size: 22px;
+      opacity: 0.6;
+    }
+    .corner-tr { top: 14px; right: 18px; }
+    .corner-bl { bottom: 14px; left: 18px; }
+
+    /* geometric bg pattern */
+    .card-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212,168,83,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(196,99,122,0.05) 0%, transparent 50%);
+      border-radius: inherit;
+    }
+
+    /* horizontal rule */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 18px 0;
+    }
+    .divider-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,168,83,0.5), transparent);
+    }
+    .divider-star { color: var(--gold); font-size: 12px; }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 2px;
+      line-height: 1.6;
+      text-shadow: 0 0 20px rgba(212,168,83,0.5);
+      display: block;
+    }
+
+    .name-ayesha {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 4px;
+      text-shadow: 0 0 30px rgba(212,168,83,0.7);
+      display: block;
+      margin: 4px 0;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%,100% { text-shadow: 0 0 20px rgba(212,168,83,0.7); }
+      50% { text-shadow: 0 0 40px rgba(240,204,128,0.9), 0 0 80px rgba(212,168,83,0.4); }
+    }
+
+    .eid-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--rose);
+      text-align: center;
+      font-style: italic;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      font-weight: 300;
+      color: rgba(245,234,208,0.88);
+      text-align: center;
+      line-height: 1.95;
+      margin: 0;
+    }
+    .message em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    /* ── HEART PULSE ── */
+    .heart-wrap {
+      text-align: center;
+      margin: 22px 0 8px;
+      font-size: 1.8rem;
+      animation: heartBeat 1.2s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%,100% { transform: scale(1); }
+      14% { transform: scale(1.25); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      70% { transform: scale(1); }
+    }
+
+    /* ── SIGNATURE ── */
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(212,168,83,0.55);
+      text-align: center;
+      margin-top: 24px;
+      letter-spacing: 2px;
+    }
+
+    /* ── OPEN ENVELOPE BUTTON ── */
+    .envelope-wrap {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(ellipse at center, #120a2e 0%, #040210 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 30px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    .envelope-wrap.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .envelope-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px rgba(212,168,83,0.5);
+    }
+    .envelope-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(245,234,208,0.6);
+      text-align: center;
+    }
+
+    .open-btn {
+      padding: 16px 48px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .open-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(212,168,83,0.08);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .open-btn:hover::before { transform: translateX(0); }
+    .open-btn:hover {
+      box-shadow: 0 0 30px rgba(212,168,83,0.4);
+      letter-spacing: 6px;
+    }
+
+    .envelope-moon {
+      font-size: 4rem;
+      animation: moonFloat 4s ease-in-out infinite;
+    }
+
+    /* ── DUA SECTION ── */
+    .dua-box {
+      margin: 20px 0 10px;
+      padding: 18px 24px;
+      border: 1px solid rgba(212,168,83,0.2);
+      background: rgba(212,168,83,0.04);
+      border-radius: 2px;
+    }
+    .dua-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: rgba(212,168,83,0.8);
+      text-align: center;
+      direction: rtl;
+      line-height: 2;
+    }
+    .dua-translation {
+      font-size: 0.85rem;
+      color: rgba(245,234,208,0.5);
+      text-align: center;
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* responsive */
+    @media(max-width: 500px) {
+      .card { padding: 36px 26px 30px; }
+      .lanterns { gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── OPENING SCREEN ── -->
+<div class="envelope-wrap" id="coverScreen">
+  <div class="envelope-moon">🌙</div>
+  <div class="envelope-title">Ayesha ke liye<br>ek khaas tohfa</div>
+  <div class="envelope-sub">Eid ul Fitr 2026 • With Love</div>
+  <button class="open-btn" onclick="openSurprise()">KHOLEIN ✦</button>
+</div>
+
+<!-- ── STARS ── -->
+<div class="stars-layer" id="stars"></div>
+
+<!-- ── FLOATING PARTICLES ── -->
+<div class="particles" id="particles"></div>
+
+<!-- ── MAIN SCENE ── -->
+<div class="scene">
+
+  <!-- Moon -->
+  <div class="moon-wrap">
+    <div class="moon"></div>
+  </div>
+
+  <!-- Lanterns -->
+  <div class="lanterns">
+    <div class="lantern">
+      <div class="lantern-string"></div>
+      <div class="lantern-cap"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"><div class="tassel-strand"></div><div class="tassel-strand"></div><div class="tassel-strand"></div></div>
+    </div>
+    <div class="lantern">
+      <div class="lantern-string"></div>
+      <div class="lantern-cap"></div>
+      <div class="lantern-body" style="background:linear-gradient(135deg,#5a7a5a,#2d5040);box-shadow:0 0 20px 6px rgba(90,150,90,0.4),inset 0 0 15px rgba(200,255,200,0.2)"></div>
+      <div class="lantern-tassel"><div class="tassel-strand"></div><div class="tassel-strand"></div><div class="tassel-strand"></div></div>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <div class="card-bg"></div>
+    <span class="corner-tr">✦</span>
+    <span class="corner-bl">✦</span>
+
+    <span class="arabic-text">عید مبارک</span>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-star">✦ ✦ ✦</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <span class="eid-heading">Meri Pyari</span>
+    <span class="name-ayesha">Ayesha</span>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-star">🌙</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="message">
+      Aaj Eid ul Fitr ka yeh mubarak din hai —<br>
+      aur is din meri <em>pehli dua</em> sirf tumhare liye hai.<br><br>
+      Tum meri zindagi mein <em>uss chaand ki tarah ho</em><br>
+      jo andheron mein bhi roshni bikherta hai.<br>
+      Eid ka yeh jashn tumhare bina adhura hota.<br><br>
+      Allah tumhe hamesha <em>khush, sehatmand,</em><br>
+      aur muskurata rakhe — Ameen. 🤲
+    </p>
+
+    <div class="dua-box">
+      <div class="dua-text">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُم</div>
+      <div class="dua-translation">"May Allah accept from us and from you."</div>
+    </div>
+
+    <div class="heart-wrap">❤️</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-star">✦</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="signature">— Sirf Tumhara 🌙</div>
+  </div>
+
+</div>
+
+<script>
+  /* ── Generate Stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s; --dl:${Math.random()*5}s;
+      --op:${0.3+Math.random()*0.7};
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Generate Particles ── */
+  const particlesEl = document.getElementById('particles');
+  const emojis = ['✨','⭐','🌙','💫','🌟','❤️','🌸','🕌'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      --fs:${12+Math.random()*18}px;
+      --dur:${7+Math.random()*10}s;
+      --dl:${Math.random()*12}s;
+    `;
+    particlesEl.appendChild(p);
+  }
+
+  /* ── Open Surprise ── */
+  function openSurprise() {
+    document.getElementById('coverScreen').classList.add('hidden');
+  }
+</script>
+</body>
+</html>
